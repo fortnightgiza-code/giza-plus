@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- The rooms manager's program: the same app opened on the manager's page, installable on a computer with its own name, icon and window. -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Keeps the address on this page, so the installed window stays inside its own program. -->
+  <base href="rooms.html">
+  <meta charset="UTF-8">
+  <meta name="description" content="غرف الاجتماعات - جيزة للغزل والنسيج">
+  <meta name="theme-color" content="#7B1820">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/png" href="icons/rooms-192.png">
+  <link rel="manifest" href="rooms.webmanifest">
+  <title>غرف الاجتماعات</title>
+  <style>
+    html,body{margin:0;height:100%;background:#7B1820}
+    #install{position:fixed;z-index:2147483647;bottom:20px;left:20px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:14px;background:#7B1820;box-shadow:0 6px 24px #0005;font:600 16px "Segoe UI",Tahoma,sans-serif}
+    #install[hidden]{display:none}
+    #install button{border:0;border-radius:10px;background:none;color:#fff;font:inherit;padding:10px 14px;cursor:pointer}
+    #install button:hover,#install button:focus-visible{background:#fff2}
+  </style>
+  <script>
+    // The app would rename the window to its own name.
+    Object.defineProperty(document, 'title', { get: () => 'غرف الاجتماعات', set: () => {} });
+    if (!location.hash) history.replaceState(null, '', '#/rooms-desk');
+  </script>
+</head>
+<body>
+  <div id="install" hidden>
+    <button id="installYes">نزّل البرنامج على الكمبيوتر</button>
+    <button id="installNo" aria-label="إخفاء">✕</button>
+  </div>
+  <script>
+    // The browser says when the program can be installed; it stays quiet once it is.
+    const box = document.getElementById('install');
+    let ask;
+    addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; box.hidden = false; });
+    addEventListener('appinstalled', () => { box.hidden = true; });
+    document.getElementById('installNo').onclick = () => { box.hidden = true; };
+    document.getElementById('installYes').onclick = () => { box.hidden = true; ask.prompt(); };
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
